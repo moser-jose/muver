@@ -3589,3 +3589,10 @@ $raio-painel: 16px;
 @media only screen and (max-width: 600px){
     .destaque .pr .titulo{ font-size: 1.7rem !important; }
 }
+// carrossel dos actores: mais baixo, para a grelha de pessoas espreitar por baixo
+.destaque .sl.pessoa{ height: min(670px, calc(100vh - 27.5px)) !important; }
+// títulos por que a pessoa é conhecida: pastilhas clicáveis, sem o sublinhado dos links
+.destaque .pr .mediaT a{
+    text-decoration: none;
+    &:hover{ background-color: #ffffff3d; }
+}

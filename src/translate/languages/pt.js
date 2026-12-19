@@ -15,6 +15,7 @@ const messages = {
                 limpar:'Limpar pesquisa'
             },
             ui:{
+                conhecido_por:'Conhecido(a) por',
                 privacidade:'Política de Privacidade',
                 nao_encontrada:'Esta página não existe ou foi removida.',
                 erro_titulo:'Algo correu mal',
