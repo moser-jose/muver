@@ -15,6 +15,7 @@ const messages = {
                 limpar:'Clear search'
             },
             ui:{
+                conhecido_por:'Known for',
                 privacidade:'Privacy Policy',
                 nao_encontrada:'This page does not exist or was removed.',
                 erro_titulo:'Something went wrong',

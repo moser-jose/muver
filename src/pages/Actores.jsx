@@ -10,10 +10,12 @@ import ReactPaginate from '../components/Paginate';
 import { ArrowLeft2, ArrowRight2 } from 'iconsax-react';
 import Loading from '../components/Loading';
 import { useApiContext } from '../contexts/ApiContext';
-import { SlideHeaderActores } from '../components/SlideHeaderActores';
+import { SlideHeader } from '../components/SlideHeader';
+import Seo from '../components/Seo';
 const idioma= localStorage.getItem(import.meta.env.REACT_APP_I18N_STORAGE_KEY);
 const Actores = () => {
     const [data, setData]=useState([]);
+    const [destaque, setDestaque]=useState(); // pessoas da primeira lista: o carrossel não muda ao trocar de página
     const [page, setPage]=useState(1);
     const [loading, setLoading]=useState(1);
     const {tendencia, setTendencia}=useApiContext();
@@ -21,6 +23,7 @@ const Actores = () => {
         async function getActores() {
             const data= await axios.get(`${import.meta.env.REACT_APP_APP_URL}/trending/person/${tendencia ? 'week' : 'day'}?api_key=${import.meta.env.REACT_APP_API_KEY}&language=${idioma}&include_adult=false&page=${page}`);
             setData(data.data)
+            setDestaque((d) => d || data.data.results)
             setLoading(true);
         }
         getActores()
@@ -40,7 +43,9 @@ const Actores = () => {
         loading===true ? 
         <div className='autores-detalhes'>
 
-            <SlideHeaderActores data={data.results}/>
+            <Header/>
+            <Seo titulo={t('ui.actores_populares')} descricao={t('ui.seo_actores')}/>
+            <SlideHeader automatico type="pessoa" data={destaque}/>
 
             <div className="todos-actores">
                 <div className="titulo com-tendenc">
