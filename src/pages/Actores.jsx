@@ -5,7 +5,7 @@ import Header from '../components/Header';
 import OpenSource from '../components/OpenSource';
 import userMale from '../assets/img/user-act.jpg'
 import userFemale from '../assets/img/user-act-f.jpg'
-import slugify from 'slugify';
+import { slug } from '../functions'
 import ReactPaginate from '../components/Paginate';
 import { ArrowLeft2, ArrowRight2 } from 'iconsax-react';
 import Loading from '../components/Loading';
@@ -53,7 +53,7 @@ const Actores = () => {
                 <div className="todos" id="actores">
                     {
                         data.results.map((item, key)=>(
-                            <a key={key} href={`/actores/${slugify(item.name,{lower:true,strict: true})}/${item.id}`} className="todos-a">
+                            <a key={key} href={`/actores/${slug(item.name)}/${item.id}`} className="todos-a">
                             <img loading="lazy" alt={item.name} src={
                                  item.profile_path===null && item.gender===0 ? userMale: 
                                  item.profile_path===null && item.gender===1 ? userFemale:

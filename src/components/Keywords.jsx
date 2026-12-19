@@ -1,6 +1,6 @@
 import { t } from '../translate/i18n'
 import React from 'react'
-import slugify from 'slugify'
+import { slug } from '../functions'
 
 const Keywords = ({data, back,lang, companies, networks=[]}) => {
     return (
@@ -13,7 +13,7 @@ const Keywords = ({data, back,lang, companies, networks=[]}) => {
                     <h2>{t('ui.palavras_chave')}</h2>
                         {
                             data.keywords.slice(0,18).map((item, key)=>{
-                                return <a key={key} className="fi" href={`/keywords/${slugify(item.name,{lower:true,strict: true})}/${item.id}`}>{item.name}</a>
+                                return <a key={key} className="fi" href={`/keywords/${slug(item.name)}/${item.id}`}>{item.name}</a>
                             })
                         }
                        <div className="pais">
@@ -28,10 +28,10 @@ const Keywords = ({data, back,lang, companies, networks=[]}) => {
                 </div>
                 <div className="colect">
                         <div className="img-k">
-                            {networks.map((item) => item.logo_path && <a key={'c'+item.id} title={item.name} href={`/canal/${slugify(item.name,{lower:true,strict: true})}/${item.id}`}><img loading="lazy" alt={item.name} src={`https://image.tmdb.org/t/p/w300${item.logo_path}`}/></a>)}
+                            {networks.map((item) => item.logo_path && <a key={'c'+item.id} title={item.name} href={`/canal/${slug(item.name)}/${item.id}`}><img loading="lazy" alt={item.name} src={`https://image.tmdb.org/t/p/w300${item.logo_path}`}/></a>)}
                             {
                                 companies.slice(0,6).map((item, key)=>{
-                                    return item.logo_path && <a key={key} title={item.name} href={`/produtora/${slugify(item.name,{lower:true,strict: true})}/${item.id}`}><img loading="lazy" alt={item.name} src={`https://image.tmdb.org/t/p/w300${item.logo_path}`}/></a>
+                                    return item.logo_path && <a key={key} title={item.name} href={`/produtora/${slug(item.name)}/${item.id}`}><img loading="lazy" alt={item.name} src={`https://image.tmdb.org/t/p/w300${item.logo_path}`}/></a>
                                 })
                             }
                         </div>

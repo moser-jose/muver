@@ -1,6 +1,6 @@
 import { t } from '../translate/i18n'
 import React from 'react'
-import slugify from 'slugify'
+import { slug } from '../functions'
 
 const idioma = localStorage.getItem(import.meta.env.REACT_APP_I18N_STORAGE_KEY);
 
@@ -19,7 +19,7 @@ const OndeAssistir = ({data}) => {
             {grupos.map(([k, rotulo]) => (
                 <div className="onde-grupo" key={k}>
                     <span>{t('ui.'+rotulo)}</span>
-                    {local[k].map((p) => <a key={p.provider_id} title={p.provider_name} href={`/streaming/${slugify(p.provider_name,{lower:true,strict: true})}/${p.provider_id}`}><img loading="lazy" alt={p.provider_name} src={`https://image.tmdb.org/t/p/w92${p.logo_path}`}/></a>)}
+                    {local[k].map((p) => <a key={p.provider_id} title={p.provider_name} href={`/streaming/${slug(p.provider_name)}/${p.provider_id}`}><img loading="lazy" alt={p.provider_name} src={`https://image.tmdb.org/t/p/w92${p.logo_path}`}/></a>)}
                 </div>
             ))}
         </div>

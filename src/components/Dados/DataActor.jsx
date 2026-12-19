@@ -1,13 +1,13 @@
 import { t } from '../../translate/i18n'
 import React from 'react'
-import slugify from 'slugify'
+import { slug } from '../../functions'
 import Act from '../../assets/img/profile.jpg'
 
 import Men from '../../assets/img/user-act.jpg'
 import Fem from '../../assets/img/user-act-f.jpg'
 const DataActor = ({item, type}) => {
     return (
-        <a href={`/actores/${slugify(item.name,{lower:true,strict: true})}/${item.id}`} className="cast">
+        <a href={`/actores/${slug(item.name)}/${item.id}`} className="cast">
             {
                <img loading="lazy" alt={item.name} src={item.gender===2 && item.profile_path===null ? Men : item.gender===1 && item.profile_path===null ? Fem:
                 item.gender===0 && item.profile_path===null ? Men:

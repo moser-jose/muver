@@ -1,7 +1,7 @@
 import { t } from '../translate/i18n'
 import React, { useEffect, useState } from 'react'
 import axios from '../api'
-import slugify from 'slugify'
+import { slug } from '../functions'
 import Poster from '../assets/img/poster.jpg'
 
 const idioma = localStorage.getItem(import.meta.env.REACT_APP_I18N_STORAGE_KEY);
@@ -20,7 +20,7 @@ const Convidados = ({serieId, temporada, episodio}) => {
             {lista === null ? <small>{t('home.carregar')}...</small> :
              lista.length === 0 ? <small>{t('ui.sem_convidados')}</small> :
              <ul>
-                {lista.map((a) => <li key={a.credit_id}><a href={`/actores/${slugify(a.name,{lower:true,strict: true})}/${a.id}`}>{a.name}</a>{a.character && <small> — {a.character}</small>}</li>)}
+                {lista.map((a) => <li key={a.credit_id}><a href={`/actores/${slug(a.name)}/${a.id}`}>{a.name}</a>{a.character && <small> — {a.character}</small>}</li>)}
              </ul>}
         </details>
     )

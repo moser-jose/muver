@@ -13,8 +13,9 @@ import Loading from '../components/Loading';
 const idioma= localStorage.getItem(import.meta.env.REACT_APP_I18N_STORAGE_KEY);
 const Filme = () => {
     const{tendencia,setTendencia, TopMovie,pessoasTrending,filmesTendenciasDia,filmesTendenciasSemana,genrsMovie,filmesdiscover,loading}=useApiContext();
-    const [filmBrev, setfilmBrev]=useState([]);
-    const [emCartaz, setEmCartaz]=useState([]);
+    // sem valor enquanto a lista não chega: a fila mostra o esqueleto
+    const [filmBrev, setfilmBrev]=useState();
+    const [emCartaz, setEmCartaz]=useState();
     useEffect(()=>{
         async function Breve(){
             const film=await axios.get(`/movie/upcoming?api_key=${import.meta.env.REACT_APP_API_KEY}&language=${idioma}&page=1&region=${getIdioma(idioma)==='en'?'us':getIdioma(idioma)}`)
@@ -24,9 +25,9 @@ const Filme = () => {
             });
             setfilmBrev(resultProductData);
         }
-        Breve();
+        Breve().catch(() => setfilmBrev([]));
         axios.get('/movie/now_playing', {params: {api_key: import.meta.env.REACT_APP_API_KEY, language: idioma, region: getIdioma(idioma)==='en' ? 'US' : 'PT'}})
-            .then((r) => setEmCartaz(r.data.results)).catch(() => {});
+            .then((r) => setEmCartaz(r.data.results)).catch(() => setEmCartaz([]));
     },[])
     
     return (

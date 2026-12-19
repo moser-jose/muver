@@ -5,7 +5,7 @@ import Seo from './Seo'
 
 // Mensagem de página inteira: não encontrada, erro da API ou falha inesperada
 const Aviso = ({titulo, texto, repetir}) => (
-    <div className="aviso simi-detalhe">
+    <div className="aviso simi-detalhe sem-capa">
         <Header/>
         <Seo titulo={titulo} indexar={false}/>
         <div className="aviso-corpo" role="alert">
