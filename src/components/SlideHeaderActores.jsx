@@ -5,7 +5,7 @@ import { useApiContext } from '../contexts/ApiContext';
 import { ArrowRight3} from 'iconsax-react';
 import { Slide } from 'react-slideshow-image';
 import OpenSource from './OpenSource';
-import slugify from 'slugify';
+import { slug } from '../functions'
 import Men from '../assets/img/user-act.jpg'
 import Fem from '../assets/img/user-act-f.jpg'
 import Header from './Header';
@@ -52,7 +52,7 @@ export const SlideHeaderActores = ({data,type}) => {
                                     actor.gender===0 && actor.profile_path===null ? Men:
                                     `https://image.tmdb.org/t/p/w500${actor.profile_path}`}/>
                                 </div>
-                                <a style={{color:'#fff !important'}} href={`actores/${slugify(actor.name,{lower:true,strict: true})}/${actor.id}`} className="ver acto"><ArrowRight3 size="26" color="#fff" variant="Bulk"/>
+                                <a style={{color:'#fff !important'}} href={`actores/${slug(actor.name)}/${actor.id}`} className="ver acto"><ArrowRight3 size="26" color="#fff" variant="Bulk"/>
                                             {t('ui.ver_mais')}</a>
                             </div>
                         </div>

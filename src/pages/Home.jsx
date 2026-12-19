@@ -15,12 +15,14 @@ const idioma = localStorage.getItem(import.meta.env.REACT_APP_I18N_STORAGE_KEY);
 // Página inicial: mistura filmes, séries e actores
 const Home = () => {
     const {tendencia, tendencias, filmesdiscover, tvDiscover, pessoasTrending, filmesTendenciasDia, filmesTendenciasSemana, TopMovie, loading} = useApiContext();
-    const [series, setSeries] = useState({top: [], dia: [], semana: []});
+    const [series, setSeries] = useState({}); // enquanto as listas não chegam, as filas mostram o esqueleto
     useEffect(() => {
         const params = {api_key: import.meta.env.REACT_APP_API_KEY, language: idioma};
-        Promise.all(['/tv/top_rated', '/trending/tv/day', '/trending/tv/week'].map((url) => axios.get(url, {params})))
-            .then(([top, dia, semana]) => setSeries({top: top.data.results, dia: dia.data.results, semana: semana.data.results}))
-            .catch(() => {}); // as filas de séries ficam escondidas
+        Promise.all(['/tv/top_rated', '/trending/tv/day', '/trending/tv/week', '/trending/all/day'].map((url) => axios.get(url, {params})))
+            .then(([top, dia, semana, hoje]) => setSeries({top: top.data.results, dia: dia.data.results, semana: semana.data.results,
+                // filmes e séries juntos (as pessoas que a TMDB mistura nas tendências ficam de fora)
+                hoje: hoje.data.results.filter((x) => x.media_type!=="person" && x.backdrop_path)}))
+            .catch(() => setSeries({top: [], dia: [], semana: [], hoje: []})); // as filas ficam escondidas
     }, [])
 
     if (loading!==true) return <Loading/>
@@ -31,12 +33,13 @@ const Home = () => {
             <div className="home">
                 <Header/>
                 <Seo/>
-                <SlideHeader data={destaque}/>
+                <SlideHeader automatico data={destaque}/>
                 <div className="all-gen">
                     <div className="gen-row">
                         <div className="direito">
                             <Row other="maispopular" type="filme" title={t('ui.filmes_populares')} data={filmesdiscover}/>
                             <Row base="/series" other="maispopular" type="tv" title={t('ui.series_populares')} data={tvDiscover}/>
+                            <Row deitado title={t('ui.tendencias_dia')} data={series.hoje}/>
                             <Actor act={true} data={pessoasTrending} titulo={t('ui.actores_populares')} type="actores"/>
                             <Provedores/>
                             {

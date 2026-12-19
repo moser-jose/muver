@@ -1,6 +1,6 @@
 import { t } from '../translate/i18n'
 import React, { useEffect, useState } from 'react'
-import slugify from 'slugify'
+import { slug } from '../functions'
 import axios from '../api'
 import { regiao } from '../pages/Descobrir'
 
@@ -20,7 +20,7 @@ const Provedores = () => {
             <div className="mais"><span className="p">{t('ui.por_streaming')}</span></div>
             <div className="prov-lista">
                 {lista.map((p) => (
-                    <a key={p.provider_id} title={p.provider_name} href={`/streaming/${slugify(p.provider_name,{lower:true,strict: true})}/${p.provider_id}`}>
+                    <a key={p.provider_id} title={p.provider_name} href={`/streaming/${slug(p.provider_name)}/${p.provider_id}`}>
                         <img loading="lazy" alt={p.provider_name} src={`https://image.tmdb.org/t/p/w92${p.logo_path}`}/>
                     </a>
                 ))}

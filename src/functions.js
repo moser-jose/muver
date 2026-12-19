@@ -1,3 +1,4 @@
+import slugify from 'slugify'
          
 const limita=(str,limite)=> {
     let nova="";
@@ -26,4 +27,8 @@ const getData=()=>{
 }
 
 
- export {limita, getIdioma,getData }
+// Parte legível dos endereços (/filme/<slug>/<id>). Um nome só com caracteres não latinos (coreano, japonês…)
+// dá um slug vazio, e um endereço como /serie//123 não existe: nesse caso fica '-'.
+const slug=(nome)=> slugify(nome || '',{lower:true,strict: true}) || '-';
+
+ export {limita, getIdioma,getData, slug }

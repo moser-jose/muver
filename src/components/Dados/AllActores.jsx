@@ -8,7 +8,7 @@ import OpenSource from '../OpenSource';
 import userMale from '../../assets/img/user-act.jpg'
 import userFemale from '../../assets/img/user-act-f.jpg'
 import { Play } from 'iconsax-react';
-import slugify from 'slugify'
+import { slug } from '../../functions'
 import Loading from '../Loading'
 import { serieComoFilme } from '../../pages/SerieDetalhe'
 const idioma= localStorage.getItem(import.meta.env.REACT_APP_I18N_STORAGE_KEY);
@@ -48,7 +48,7 @@ const AllActores = ({media="movie"}) => {
             <div className="filme-ho aut" style={{'background': `linear-gradient(rgba(24, 24, 24, 0.4),rgba(24, 24, 24, 0.3)),url(https://image.tmdb.org/t/p/w1280${filme.backdrop_path} )`}}>
                 <div className="pr">
                     <div className="data">
-                        <a href={`/${tv ? 'serie' : 'filme'}/${slugify(filme.title,{lower:true,strict: true})}/${filme.id}`} className="title" ><Play size="32" color="#fff" variant="Bulk"/> {filme.title}</a>
+                        <a href={`/${tv ? 'serie' : 'filme'}/${slug(filme.title)}/${filme.id}`} className="title" ><Play size="32" color="#fff" variant="Bulk"/> {filme.title}</a>
                         <h2 className="_p">{t('ui.elenco_equipa')}</h2>
                     </div>
                 </div>
@@ -60,7 +60,7 @@ const AllActores = ({media="movie"}) => {
                 <div className="todos" id="actores">
                     {
                         filme.credits.cast.map((item, key)=>(
-                            <a key={key} href={`/actores/${slugify(item.name,{lower:true,strict: true})}/${item.id}`} className="todos-a">
+                            <a key={key} href={`/actores/${slug(item.name)}/${item.id}`} className="todos-a">
                             <img loading="lazy" alt={item.name} src={
                                  item.profile_path===null && item.gender===0 ? userMale: 
                                  item.profile_path===null && item.gender===1 ? userFemale:
@@ -80,7 +80,7 @@ const AllActores = ({media="movie"}) => {
                 <div className="todos" id="equipe">
                     {
                         crew.map((item, key)=>(
-                            <a key={key} href={`/actores/${slugify(item.name,{lower:true,strict: true})}/${item.id}`} className="todos-a">
+                            <a key={key} href={`/actores/${slug(item.name)}/${item.id}`} className="todos-a">
                             <img loading="lazy" alt={item.name} src={
                                 item.profile_path===null && item.gender===1 ? userFemale:
                                 item.profile_path===null ? userMale:

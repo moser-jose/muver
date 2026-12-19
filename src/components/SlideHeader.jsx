@@ -1,17 +1,15 @@
-import React, { useState, useEffect } from 'react'
+import React, { useState, useEffect, useRef } from 'react'
 import { useApiContext } from '../contexts/ApiContext'; 
-import { ArrowRight3, Calendar, Profile, Star } from 'iconsax-react';
+import { ArrowLeft2, ArrowRight2, ArrowRight3, Calendar, Star } from 'iconsax-react';
 import { Slide } from 'react-slideshow-image';
 import OpenSource from './OpenSource';
-import slugify from 'slugify';
-import {limita} from '../functions'
-const properties = {
-    indicators: true,
-    arrows:false,
-    autoplay:false
-  };
-export const SlideHeader = ({data,type}) => {
+import { slug } from '../functions'
+
+// Carrossel do topo (início, filmes e séries).
+// `automatico`: passa sozinho ao slide seguinte de 5 em 5 segundos (pára com o rato por cima e para quem pediu menos movimento)
+export const SlideHeader = ({data,type,automatico}) => {
     const [list, setList]=useState([])
+    const slide = useRef(null);
     const {i18n}=useApiContext();
     useEffect(()=>{
         function randomList(array) {
@@ -25,80 +23,46 @@ export const SlideHeader = ({data,type}) => {
             }
             return array;
         }
-        setList(randomList(data))
+        setList(randomList([...data])) // cópia: a lista original também alimenta as filas da página
     },[data])
     return (
-        <div>
-            
+        <div className="destaque">
             <OpenSource/>
-            <Slide easing="ease" {...properties}>
+            {/* setas próprias: as da biblioteca têm sempre o rótulo em inglês */}
+            <Slide ref={slide} easing="ease" indicators arrows={false} duration={5000} transitionDuration={600}
+                autoplay={!!automatico && !window.matchMedia('(prefers-reduced-motion: reduce)').matches}>
             {
-                list && list.slice(0,5).map((item,k) => (
-                    <div className="each-slide" key={k} >
-                        <div className="sl" style={{'background': `linear-gradient(rgba(24, 24, 24, 0.3),rgba(24, 24, 24, 0.2)),url(https://image.tmdb.org/t/p/w1280${item.backdrop_path}) center center no-repeat`}}>
+                list.slice(0,5).map((item) => {
+                    const tv = item.media_type==="tv" || type==="tv";
+                    const titulo = item.title || item.name || '';
+                    const original = item.original_title || item.original_name;
+                    const ano = (item.release_date || item.first_air_date || '').slice(0,4);
+                    return (
+                    <div className="each-slide" key={item.id}>
+                        <div className="sl" style={{'background': `url(https://image.tmdb.org/t/p/w1280${item.backdrop_path}) center center no-repeat`}}>
                             <div className="pr">
-                                {
-                                    item.media_type==="tv" || type=="tv" ?
-                                        <>
-                                            <span className="media-type">
-                                            {i18n.t('home.tv')}
-                                            </span>
-                                            <p className="titulo">{item.name}</p>
-                                            <div className="media">
-                                            <h5 className="original">{item.original_name}</h5>
-                                                <span>
-                                                    <Star size="24" color="#cccc32" variant="Bulk"/>
-                                                    {Number(item.vote_average).toFixed(1)}/10
-                                                </span>
-                                                <span>
-                                                    
-                                                    <Profile size="24" color="#1a1a1a" variant="Bulk"/>
-                                                    {item.vote_count}
-                                                </span>
-                                            </div>
-                                            <p className="texto">{limita(item.overview || '',200)}</p>
-                                            <a href={`/serie/${slugify(item.name || '',{lower:true,strict: true})}/${item.id}`} className="ver"><ArrowRight3 size="26" color="#fff" variant="Bulk"/>
-                                            {i18n.t('home.ver_mais')}</a>
-
-                                        </>:
-                                        <>
-
-                                    <div className="mediaT">
-                                        <span className="media-type">{i18n.t('home.filme')}</span>
-                                        <span className="media-type-t"><Calendar size="16" color="#fff" variant="Bulk"/> {item.release_date}</span>
-                                    </div>
-
-                                            <p className="titulo">{item.title}</p>
-                                            
-                                            <div className="media">
-                                                <h5 className="original">{item.original_title}</h5>
-                                                <span>
-                                                    <Star size="24" color="#cccc32" variant="Bulk"/>
-                                                    {Number(item.vote_average).toFixed(1)}/10
-                                                </span>
-                                                <span>
-                                                    
-                                                    <Profile size="24" color="#1a1a1a" variant="Bulk"/>
-                                                    {item.vote_count}
-                                                </span>
-                                                
-                                            </div>
-                                            <p className="texto">{limita(item.overview,200)}</p>
-                                            <a href={`/filme/${slugify(item.title || '',{lower:true,strict: true})}/${item.id}`} className="ver"><ArrowRight3 size="26" color="#fff" variant="Bulk"/>
-                                            {i18n.t('home.ver_mais')}</a>
-                                        </>
-                                }
+                                <div className="mediaT">
+                                    <span className="media-type">{i18n.t(tv ? 'home.tv' : 'home.filme')}</span>
+                                    {ano && <span className="media-type-t"><Calendar size="16" color="#fff" variant="Bulk"/> {ano}</span>}
+                                    {item.vote_average > 0 && <span className="media-type-t"><Star size="16" color="#f5c518" variant="Bold"/> {item.vote_average.toFixed(1)}</span>}
+                                </div>
+                                <p className="titulo">{titulo}</p>
+                                {original && original!==titulo && <p className="original">{original}</p>}
+                                <p className="texto">{item.overview}</p>
+                                <a href={`/${tv ? 'serie' : 'filme'}/${slug(titulo)}/${item.id}`} className="ver"><ArrowRight3 size="26" color="#fff" variant="Bulk"/>
+                                {i18n.t('home.ver_mais')}</a>
                             </div>
-                            <div className="img">
-                                <img alt={item.title || item.name} src={`https://image.tmdb.org/t/p/w500${item.poster_path}`}/>
-                            </div>
+                            {item.poster_path && <div className="img">
+                                <img alt="" src={`https://image.tmdb.org/t/p/w500${item.poster_path}`}/>
+                            </div>}
                         </div>
                     </div>
-                ))
+                    )
+                })
             }
             </Slide>
+            <button type="button" className="seta" aria-label={i18n.t('ui.anterior')} onClick={() => slide.current.goBack()}><ArrowLeft2 size="22" color="#fff"/></button>
+            <button type="button" className="seta seguinte" aria-label={i18n.t('ui.seguinte')} onClick={() => slide.current.goNext()}><ArrowRight2 size="22" color="#fff"/></button>
         </div>
-        
-            
     )
 }

@@ -6,13 +6,12 @@ import axios, { agrupar } from '../api'
 import { useParams } from 'react-router-dom';
 import OpenSource from '../components/OpenSource';
 import { Cake, ProfileDelete, UserOctagon } from 'iconsax-react';
-import { limita } from '../functions';
+import { limita, slug } from '../functions';
 import Type from '../components/Type';
 import Galery from '../components/Galery';
 import Loading from '../components/Loading';
 import Men from '../assets/img/user-act.jpg'
 import Fem from '../assets/img/user-act-f.jpg'
-import slugify from 'slugify'
 const idioma= localStorage.getItem(import.meta.env.REACT_APP_I18N_STORAGE_KEY);
 const ActoresDetalhe = () => {
     const params = useParams();
@@ -103,7 +102,7 @@ const ActoresDetalhe = () => {
                 <div className="todos" id="actores">
                     {
                         filme.credits.cast.map((item, key)=>(
-                            <a key={key} href={`/actores/${slugify(item.name,{lower:true,strict: true})}/${item.id}`} className="todos-a">
+                            <a key={key} href={`/actores/${slug(item.name)}/${item.id}`} className="todos-a">
                                 <img src={
                                     item.profile_path===null && item.gender===0 ? userMale: 
                                     item.profile_path===null && item.gender===1 ? userFemale:
@@ -123,7 +122,7 @@ const ActoresDetalhe = () => {
                 <div className="todos" id="equipe">
                     {
                         Array.from(crew).map((i, key)=>{
-                            return <a key={key} href={`/actores/${slugify(i[1][0].name,{lower:true,strict: true})}/${i[1][0].id}`} className="todos-a">
+                            return <a key={key} href={`/actores/${slug(i[1][0].name)}/${i[1][0].id}`} className="todos-a">
                             <img src={
                                 i[1][0].profile_path===null && i[1][0].gender===0 ? userMale: 
                                 i[1][0].profile_path===null && i[1][0].gender===1 ? userFemale:

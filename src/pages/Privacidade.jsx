@@ -98,7 +98,7 @@ const TEXTO = {
 const Privacidade = () => {
     const x = TEXTO[i18n.language.startsWith('en') ? 'en' : 'pt'];
     return (
-        <div className="simi-detalhe">
+        <div className="simi-detalhe sem-capa">
             <OpenSource/>
             <Header/>
             <Seo titulo={x.titulo} descricao={x.intro}/>

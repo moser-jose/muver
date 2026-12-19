@@ -388,59 +388,6 @@ body{
             fill: $light-text;
         }
     }
-    .center{
-    display: flex;
-    text-align: center;
-    justify-content: center;
-    align-items: center;
-    min-height: 100vh;
-    background-color: $light-bg !important;
-    .ring{
-        position: absolute;
-        width: 140px;
-        height: 140px;
-        border-radius: 50%;
-        animation: ring 2s linear infinite;
-        &::before{
-            position: absolute;
-            content: '';
-            left: 0;
-            top: 0;
-            height: 100%;
-            width: 100%;
-            border-radius: 50%;
-            box-shadow: 0 0 5px rgba(255,255,255,.3);
-        }
-    }
-    @keyframes ring {
-        0%{
-            transform: rotate(0deg);
-            box-shadow: 1px 5px 2px #ee344c;
-        }
-        50%{
-            transform: rotate(180deg);
-            box-shadow: 1px 5px 2px #ffffff63;
-        }
-        100%{
-            transform: rotate(360deg);
-            box-shadow: 1px 5px 2px #5b7aa5;
-        }
-    }
-    span{
-        color: #474747;
-        font-size: 14px;
-        text-transform: uppercase;
-        letter-spacing: 1px;
-        line-height: 200px;
-        animation: text 3s ease-in-out infinite;
-      }
-      @keyframes text {
-        50%{
-          color: #13111191;
-        }
-      }
-    
-    }
     
 }
 
@@ -2284,58 +2231,6 @@ div[dir="ltr"] {
         &:hover{ color: #fff; }
     }
 }
-.center{
-    display: flex;
-    text-align: center;
-    justify-content: center;
-    align-items: center;
-    min-height: 100vh;
-    .ring{
-        position: absolute;
-        width: 140px;
-        height: 140px;
-        border-radius: 50%;
-        animation: ring 2s linear infinite;
-        &::before{
-            position: absolute;
-            content: '';
-            left: 0;
-            top: 0;
-            height: 100%;
-            width: 100%;
-            border-radius: 50%;
-            box-shadow: 0 0 5px rgba(255,255,255,.3);
-        }
-    }
-    @keyframes ring {
-        0%{
-            transform: rotate(0deg);
-            box-shadow: 1px 5px 2px #ee344c;
-        }
-        50%{
-            transform: rotate(180deg);
-            box-shadow: 1px 5px 2px #ffffff63;
-        }
-        100%{
-            transform: rotate(360deg);
-            box-shadow: 1px 5px 2px #5b7aa5;
-        }
-    }
-    span{
-        color: #737373;
-        font-size: 14px;
-        text-transform: uppercase;
-        letter-spacing: 1px;
-        line-height: 200px;
-        animation: text 3s ease-in-out infinite;
-      }
-      @keyframes text {
-        50%{
-          color: #73737349;
-        }
-      }
-    
-  }
  
 //Responsible
 
@@ -3517,3 +3412,180 @@ $raio-painel: 16px;
     a{ color: #ee344c !important; }
 }
 .light .legal{ color: $light-text; }
+
+// ───────────── Esqueletos ─────────────
+// blocos cinzentos a pulsar no lugar do conteúdo que ainda não chegou
+.osso{
+    display: block;
+    background-color: #303030;
+    border-radius: $raio-botao;
+    animation: pulso 1.4s ease-in-out infinite;
+    &.topo{
+        height: 60vh;
+        border-radius: 0;
+    }
+    &.linha{
+        width: 180px;
+        height: 1.6rem;
+    }
+}
+.light .osso{ background-color: #cdd2da; }
+.filmeR .osso{ aspect-ratio: 2 / 3; }
+@keyframes pulso{
+    50%{ opacity: .4; }
+}
+@media (prefers-reduced-motion: reduce){
+    .osso{ animation: none; }
+}
+
+// ───────────── Cartões deitados ─────────────
+// fila de filmes e séries juntos, com a imagem larga (16:9)
+.populares .filmeR.deitado{
+    grid-template-columns: repeat(4, 1fr);
+    grid-auto-columns: 260px; // largura no carrossel dos ecrãs pequenos
+    a, .osso{ aspect-ratio: 16 / 9; }
+    a:nth-child(n+5){ display: none; } // no computador cabem 4; o carrossel mostra todos
+}
+@media only screen and (max-width: 999px){
+    .populares .filmeR.deitado a:nth-child(n+5){ display: block; }
+}
+
+// ───────────── Páginas sem imagem no topo (privacidade, 404, erros) ─────────────
+// no tema claro o menu, de texto branco, ficava sobre o fundo claro da página e não se lia:
+// aqui a barra (e o menu aberto no telemóvel) leva o fundo escuro que a imagem daria
+.light .sem-capa .header{
+    &::before, &.aberto .menu{ background-color: #{$dark-surface}eb; }
+}
+
+// ───────────── Carrossel do topo ─────────────
+// Sobrepõe os estilos antigos do destaque (daí os !important); o carrossel dos actores não tem .destaque e fica como estava.
+.destaque{
+    position: relative;
+    // sombra à esquerda e em baixo, para o texto branco se ler sobre qualquer imagem
+    .sl::before{
+        content: '';
+        position: absolute;
+        inset: 0;
+        background:
+            linear-gradient(90deg, #000000bf, #00000066 40%, transparent 72%),
+            linear-gradient(0deg, #000000b3, transparent 42%);
+    }
+    .pr{
+        position: relative; // por cima da sombra
+        gap: 12px;
+        padding-bottom: 90px !important;
+        a{ color: #fff !important; }
+        .mediaT{
+            gap: 10px !important;
+            flex-wrap: wrap;
+            .media-type, .media-type-t{
+                display: flex !important;
+                align-items: center;
+                gap: 6px !important;
+                height: 30px !important;
+                margin: 0 !important;
+                padding: 0 12px !important;
+                font-size: 13px;
+                font-weight: 600;
+            }
+        }
+        .titulo{
+            font-weight: 700;
+            line-height: 1.15;
+            text-wrap: balance;
+        }
+        .original{
+            font-size: 14px;
+            opacity: .75;
+        }
+        .texto{
+            margin: 0 0 8px !important;
+            line-height: 1.6;
+            // três linhas e reticências, em vez de cortar a frase a meio de uma palavra
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+    }
+    // setas: aparecem com o rato por cima (ou com o foco do teclado); em ecrãs de toque desliza-se com o dedo
+    .seta{
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: absolute;
+        top: 50%;
+        left: 14px;
+        z-index: 2;
+        transform: translateY(-50%);
+        width: 46px;
+        height: 46px;
+        border: 0;
+        cursor: pointer;
+        &.seguinte{
+            left: auto;
+            right: 14px;
+        }
+        border-radius: 50%;
+        background-color: #ffffff1f;
+        backdrop-filter: blur(28px);
+        -webkit-backdrop-filter: blur(28px);
+        opacity: 0;
+        transition: opacity .25s ease, background-color .25s ease;
+        &:hover{ background-color: #ffffff3d; }
+        &:focus-visible{
+            opacity: 1;
+            outline: 2px solid #fff;
+        }
+    }
+    &:hover .seta{ opacity: 1; }
+    @media (hover: none){
+        .seta{ display: none; }
+    }
+    // indicadores: barras em baixo, alinhadas com o texto, com área de clique maior que a barra
+    .indicators{
+        top: auto !important;
+        bottom: 36px !important;
+        left: 5% !important;
+        transform: none !important;
+        display: flex !important;
+        gap: 8px;
+        margin: 0 !important;
+        padding: 0 !important;
+        z-index: 2;
+        li{
+            width: auto !important;
+            height: auto !important;
+            margin: 0 !important;
+            padding: 0 !important;
+        }
+        .each-slideshow-indicator{
+            display: block;
+            position: relative;
+            width: 28px;
+            height: 24px;
+            padding: 0;
+            background: none !important;
+            transition: width .3s ease;
+            &::before{
+                top: 10px !important;
+                width: 100% !important;
+                height: 4px !important;
+                border-radius: 2px !important;
+                background: #ffffff73 !important;
+            }
+            &:hover::before{ background: #ffffffb3 !important; }
+            &.active{
+                width: 48px;
+                &::before{ background: #ee344c !important; }
+            }
+            &:focus-visible{
+                outline: 2px solid #fff;
+                outline-offset: 2px;
+            }
+        }
+    }
+}
+@media only screen and (max-width: 600px){
+    .destaque .pr .titulo{ font-size: 1.7rem !important; }
+}

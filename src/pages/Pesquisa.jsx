@@ -4,7 +4,7 @@ import React, { useEffect, useRef, useState } from 'react'
 import { useParams } from 'react-router-dom'
 import { ArrowLeft2, ArrowRight2 } from 'iconsax-react'
 import axios from '../api'
-import slugify from 'slugify'
+import { slug } from '../functions'
 import Header from '../components/Header'
 import OpenSource from '../components/OpenSource'
 import Loading from '../components/Loading'
@@ -128,7 +128,7 @@ const Resultados = ({q}) => {
                 {extras.map((g) => (
                     <div className="chips" key={g.rota}>
                         <p>{t('ui.'+g.rotulo)}</p>
-                        {g.itens.map((x) => <a key={x.id} href={`/${g.rota}/${slugify(x.name,{lower:true,strict: true}) || 'x'}/${x.id}`}>{x.name}</a>)}
+                        {g.itens.map((x) => <a key={x.id} href={`/${g.rota}/${slug(x.name)}/${x.id}`}>{x.name}</a>)}
                     </div>
                 ))}
                 {!filmes.total_results && !series.total_results && !extras.length &&

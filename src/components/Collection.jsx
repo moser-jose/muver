@@ -1,7 +1,6 @@
 import { t } from '../translate/i18n'
 import React from 'react'
-import {limita} from '../functions'
-import slugify from 'slugify'
+import {limita, slug} from '../functions'
 const Collection = ({data, colection, back, poster}) => {
 
     return (
@@ -15,11 +14,11 @@ const Collection = ({data, colection, back, poster}) => {
                     <span>{t('ui.inclui')}</span>
                     {
                         colection.data.parts.slice(0,8).map((item, key)=>{
-                            return <a key={key} className="fi" href={`/filme/${slugify(item.title,{lower:true,strict: true})}/${item.id}`}>{item.title}</a>
+                            return <a key={key} className="fi" href={`/filme/${slug(item.title)}/${item.id}`}>{item.title}</a>
                         })
                     }
                     <p>{limita(colection.data.overview,300)}</p>
-                    <a  className="ver" href={`/coleccao/${slugify(data.name,{lower:true,strict: true})}/${data.id}`}>{t('ui.ver_coleccao')}</a>
+                    <a  className="ver" href={`/coleccao/${slug(data.name)}/${data.id}`}>{t('ui.ver_coleccao')}</a>
                 </div>
                 <img loading="lazy" alt={data.name} src={`https://image.tmdb.org/t/p/w300${data.poster_path===null ? poster:data.poster_path}`}/>
             </div>
